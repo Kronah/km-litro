@@ -102,8 +102,9 @@
             const precoGasolina = parseFloat(document.getElementById('precoGasolina').value);
 
             if (isNaN(valorPago) || valorPago <= 0 || isNaN(precoGasolina) || precoGasolina <= 0) {
-                alert("Por favor, insira valores válidos para o valor pago e o preço da gasolina.");
-                return;
+                document.getElementById('litros').value = ''; // Limpar campo de litros
+                document.getElementById('resultadoAbastecimento').textContent = ''; // Limpar resultado
+                return; // Não fazer cálculos se os valores forem inválidos
             }
 
             const litrosAbastecidos = valorPago / precoGasolina;
