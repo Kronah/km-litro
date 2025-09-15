@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Distância da Moto</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 300px;
+        }
+        h1 {
+            color: #333;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Calculadora de Distância</h1>
+        <label for="litros">Quantidade de Combustível (em litros):</label>
+        <input type="number" id="litros" placeholder="Ex: 3" step="0.1">
+
+        <label for="kmPorLitro">Km por Litro:</label>
+        <input type="number" id="kmPorLitro" value="37.5" readonly>
+
+        <button onclick="calcularDistancia()">Calcular Distância</button>
+
+        <div class="result" id="resultado"></div>
+    </div>
+
+    <script>
+        function calcularDistancia() {
+            // Pegar os valores dos campos
+            const litros = parseFloat(document.getElementById('litros').value);
+            const kmPorLitro = parseFloat(document.getElementById('kmPorLitro').value);
+
+            // Validar se o valor de litros é positivo
+            if (isNaN(litros) || litros <= 0) {
+                alert("Por favor, insira uma quantidade válida de litros.");
+                return;
+            }
+
+            // Calcular a distância
+            const distancia = litros * kmPorLitro;
+
+            // Mostrar o resultado
+            document.getElementById('resultado').textContent = `Distância aproximada: ${distancia.toFixed(2)} km`;
+        }
+    </script>
+
+</body>
+</html>
